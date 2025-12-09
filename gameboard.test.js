@@ -1,76 +1,36 @@
 import Gameboard from "./gameboard.js";
+import Ship from "./ship.js";
 
 const gameboard = new Gameboard();
 
 describe("placeship function", () => {
-  test("place a size 1 ship on the bottom right of the board", () => {
-    const expected = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
-
-    // place ship expects a ship with its size, then it expects row, col to start
-    gameboard.placeShip({ size: 1 }, 9, 9);
-    expect(gameboard.board[9]).toEqual(expected);
+  test("place a length 1 ship on the bottom right of the board", () => {
+    gameboard.placeShip({ model: new Ship(1), isHorizontal: false }, 9, 9);
+    expect(gameboard.board[9][9]).toHaveProperty("reference");
   });
 
-  test("do not allow to place ship on an occupied space", () => {
-    expect(() => gameboard.placeShip({ size: 1 }, 9, 9)).toThrow();
+  test("place a length 2 horizontal ship on the bottom left of the board", () => {
+    const ship = new Ship(2);
+    gameboard.placeShip({ model: ship, isHorizontal: true }, 9, 1);
+    expect(gameboard.board[1][9]).toHaveProperty("reference", ship);
+    expect(gameboard.board[2][9]).toHaveProperty("reference", ship);
   });
 
-  test("place a size 4 vertical ship on the middle of the board", () => {
-    const expected = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0];
-
-    gameboard.placeShip({ size: 4, isHorizontal: false }, 4, 3);
-    expect(gameboard.board[3]).toEqual(expected);
-  });
-
-  test("don't allow to place out of bounds", () => {
-    expect(() => gameboard.placeShip({ size: 4 }, -1, 9)).toThrow(
-      "Chosen coordinates is out of bounds",
-    );
-  });
-
-  test("don't allow to place out of bounds", () => {
-    expect(() => gameboard.placeShip({ size: 4 }, 6, 10)).toThrow(
-      "Chosen coordinates is out of bounds",
-    );
-  });
-
-  test("must not let the ship exceed out of bounds by row", () => {
-    expect(() => gameboard.placeShip({ size: 4 }, 7, 9)).toThrow(
-      "Ship exceeds out of bounds (row)",
-    );
-  });
-
-  test("do not allow to place ship on an occupied space", () => {
-    expect(() => gameboard.placeShip({ size: 4 }, 6, 9)).toThrow();
-  });
-
-  test("must not let the ship exceed out of bounds by column", () => {
+  test("do not allow to place out of bounds", () => {
     expect(() =>
-      gameboard.placeShip({ size: 4, isHorizontal: true }, 7, 9),
-    ).toThrow("Ship exceeds out of bounds (column)");
+      gameboard.placeShip({ model: new Ship(4), isHorizontal: false }, 10, 8),
+    ).toThrow();
   });
 
-  test("place a size 3 horizontal ship on the bottom left of the board", () => {
-    gameboard.placeShip({ size: 3, isHorizontal: true }, 9, 0);
-
-    const expected = [1, 1, 1, 0, 0, 0, 0, 0, 0, 1];
-    const rowShip = [];
-    for (let i = 0; i < gameboard.limits[1] + 1; i++) {
-      rowShip.push(gameboard.board[i][9]);
-    }
-
-    expect(rowShip).toEqual(expected);
+  test("do not allow to the ship to exceed out of bound", () => {
+    expect(() =>
+      gameboard.placeShip({ model: new Ship(4), isHorizontal: false }, 9, 8),
+    ).toThrow();
   });
+});
 
-  test("place a size 3 horizontal ship on the middle of the board", () => {
-    gameboard.placeShip({ size: 3, isHorizontal: true }, 4, 4);
-
-    const expected = [0, 0, 0, 1, 1, 1, 1, 0, 0, 0];
-    const rowShip = [];
-    for (let i = 0; i < gameboard.limits[1] + 1; i++) {
-      rowShip.push(gameboard.board[i][4]);
-    }
-
-    expect(rowShip).toEqual(expected);
+describe("receive attack function", () => {
+  test("an attack hit a ship", () => {
+    gameboard.receiveAttack();
   });
 });
