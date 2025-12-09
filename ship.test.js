@@ -1,18 +1,24 @@
 import Ship from "./ship.js";
 
-const ship = new Ship(3);
+const ship = new Ship(2);
 
-test("1 hit must reflect", () => {
-  ship.hit();
+test("ship part", () => {
+  expect(ship.parts[0]).toStrictEqual({ reference: ship, isHit: false });
+});
+
+test("1 hit must reflect on the ship accurately", () => {
+  ship.hit(ship.parts[0]);
   expect(ship.hitCount).toBe(1);
+  expect(ship.parts[0].isHit).toBe(true);
 });
 
-test("the ship has been hit 3 times", () => {
-  ship.hit();
-  ship.hit();
-  expect(ship.hitCount).toBe(3);
+test("another hit reflects accurately which is equal to 2", () => {
+  ship.hit(ship.parts[1]);
+  expect(ship.hitCount).toBe(2);
+  expect(ship.parts[0].isHit).toBe(true);
+  expect(ship.parts[1].isHit).toBe(true);
 });
 
-test("ship has sunk after hit limit", () => {
+test("ship is now sunk", () => {
   expect(ship.isSunk()).toBe(true);
 });
