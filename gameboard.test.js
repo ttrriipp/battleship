@@ -22,15 +22,31 @@ describe("placeship function", () => {
     ).toThrow();
   });
 
-  test("do not allow to the ship to exceed out of bound", () => {
+  test("do not allow to the ship to exceed out of bound (row)", () => {
     expect(() =>
       gameboard.placeShip({ model: new Ship(4), isHorizontal: false }, 9, 8),
-    ).toThrow();
+    ).toThrow("Ship exceeds out of bounds (row)");
+  });
+
+  test("do not allow to the ship to exceed out of bound (row)", () => {
+    expect(() =>
+      gameboard.placeShip({ model: new Ship(4), isHorizontal: true }, 9, 8),
+    ).toThrow("Ship exceeds out of bounds (column)");
   });
 });
 
 describe("receive attack function", () => {
   test("an attack hit a ship", () => {
-    gameboard.receiveAttack();
+    gameboard.receiveAttack(9, 9);
+    expect(gameboard.board[9][9]).toHaveProperty("isHit", true);
+  });
+
+  test("the spot has already been attacked", () => {
+    expect(() => gameboard.receiveAttack(9, 9)).toThrow();
+  });
+
+  test("the attack did not hit a ship", () => {
+    gameboard.receiveAttack(9, 8);
+    expect(gameboard.board[8][9]).toEqual(1);
   });
 });

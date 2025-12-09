@@ -4,6 +4,7 @@ export default class Gameboard {
   constructor() {
     this.board = this.#generateBoard();
     this.limits = [0, 9];
+    this.ships = [];
   }
 
   // query, message sent to self (must not test)
@@ -18,6 +19,7 @@ export default class Gameboard {
 
   // command, side effect (changes the board)
   placeShip(ship, row, col) {
+    this.ships.push(ship);
     // out of bounds check
     if (
       row < this.limits[0] ||
@@ -28,23 +30,22 @@ export default class Gameboard {
       throw new Error("Chosen coordinates is out of bounds");
     }
 
-    if (ship.isHorizontal && col + ship.length - 1 > this.limits[1]) {
+    if (ship.isHorizontal && col + ship.model.length - 1 > this.limits[1]) {
       throw new Error("Ship exceeds out of bounds (column)");
     }
-    if (!ship.isHorizontal && row + ship.length - 1 > this.limits[1]) {
+    if (!ship.isHorizontal && row + ship.model.length - 1 > this.limits[1]) {
       throw new Error("Ship exceeds out of bounds (row)");
     }
 
+    if (this.board[col][row] !== 0) throw new Error("Occupied Space");
     // occupied space check
     if (ship.isHorizontal) {
       for (let i = 0; i < ship.model.length; i++) {
-        if (this.board[col][row] !== 0) throw new Error("Occupied Space");
         this.board[col][row] = ship.model.parts[i];
         col++;
       }
     } else {
       for (let i = 0; i < ship.model.length; i++) {
-        if (this.board[col][row] !== 0) throw new Error("Occupied Space");
         this.board[col][row] = ship.model.parts[i];
         row++;
       }
@@ -52,6 +53,14 @@ export default class Gameboard {
   }
 
   receiveAttack(x, y) {
-    // if (
+    if (this.board[y][x] === 1 || this.board[y][x].isHit === true)
+      throw new Error("u already made that move twin");
+
+    if (this.board[y][x] === 0) {
+      this.board[y][x] = 1;
+      return;
+    }
+
+    this.board[y][x].reference.hit(this.board[y][x]);
   }
 }
