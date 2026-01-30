@@ -28,7 +28,7 @@ describe("placeship function", () => {
     ).toThrow("Ship exceeds out of bounds (row)");
   });
 
-  test("do not allow to the ship to exceed out of bound (row)", () => {
+  test("do not allow to the ship to exceed out of bound (column)", () => {
     expect(() =>
       gameboard.placeShip({ model: new Ship(4), isHorizontal: true }, 9, 8),
     ).toThrow("Ship exceeds out of bounds (column)");
@@ -48,5 +48,25 @@ describe("receive attack function", () => {
   test("the attack did not hit a ship", () => {
     gameboard.receiveAttack(9, 8);
     expect(gameboard.board[8][9]).toEqual(1);
+  });
+});
+
+describe("report whether or not all of their ships have been sunk", () => {
+  test("expect 2 ships in the board in total", () => {
+    expect(gameboard.ships.length).toEqual(2);
+  });
+
+  test("some ships of the gameboard are still not sunken", () => {
+    expect(
+      gameboard.ships.every((ship) => ship.model.isSunk() === true),
+    ).toBeFalsy();
+  });
+
+  test("all ships of the gameboard are sunken", () => {
+    gameboard.receiveAttack(9, 1);
+    gameboard.receiveAttack(9, 2);
+    expect(
+      gameboard.ships.every((ship) => ship.model.isSunk() === true),
+    ).toBeTruthy();
   });
 });

@@ -9,7 +9,7 @@ export default class Gameboard {
 
   // query, message sent to self (must not test)
   #generateBoard() {
-    board = new Array(10);
+    const board = new Array(10);
     for (let i = 0; i < board.length; i++) {
       board[i] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     }
@@ -19,7 +19,6 @@ export default class Gameboard {
 
   // command, side effect (changes the board)
   placeShip(ship, row, col) {
-    this.ships.push(ship);
     // out of bounds check
     if (
       row < this.limits[0] ||
