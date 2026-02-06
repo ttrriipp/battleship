@@ -9,16 +9,20 @@
   <body>
     <h1>Welcome to Battleship!</h1>
     <div class="container">
-      <div id="player">
+      <div id="player-one">
         <h1 class="label">Your Grid</h1>
         <div class="board"></div>
       </div>
 
-      <div id="opponent">
+      <div id="player-two">
         <h1 class="label">Opponent Grid</h1>
         <div class="board"></div>
       </div>
     </div>
-    <script type="module" src="./modules/ui/index.js"></script>
+    <script type="module" src="./modules/game.js"></script>
+    <h2>Place ur ships first!</h2>
+    <h3 class="ship-size"></h2>
+
+    <button type="button" class="place-button">place randomly</button>
   </body>
 </html>

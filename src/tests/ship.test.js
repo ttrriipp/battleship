@@ -1,4 +1,4 @@
-import Ship from "./ship.js";
+import Ship from "../modules/models/ship.js";
 
 const ship = new Ship(2);
 

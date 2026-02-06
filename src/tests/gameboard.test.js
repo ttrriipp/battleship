@@ -1,5 +1,5 @@
-import Gameboard from "./gameboard.js";
-import Ship from "./ship.js";
+import Gameboard from "../modules/models/gameboard.js";
+import Ship from "../modules/models/ship.js";
 
 const gameboard = new Gameboard();
 
@@ -11,9 +11,9 @@ describe("placeship function", () => {
 
   test("place a length 2 horizontal ship on the bottom left of the board", () => {
     const ship = new Ship(2);
-    gameboard.placeShip({ model: ship, isHorizontal: true }, 9, 1);
+    gameboard.placeShip({ model: ship, isHorizontal: true }, 8, 1);
+    expect(gameboard.board[1][8]).toHaveProperty("reference", ship);
     expect(gameboard.board[1][9]).toHaveProperty("reference", ship);
-    expect(gameboard.board[2][9]).toHaveProperty("reference", ship);
   });
 
   test("do not allow to place out of bounds", () => {
@@ -32,6 +32,10 @@ describe("placeship function", () => {
     expect(() =>
       gameboard.placeShip({ model: new Ship(4), isHorizontal: true }, 9, 8),
     ).toThrow("Ship exceeds out of bounds (column)");
+  });
+
+  test("two ships placed are recognized", () => {
+    expect(gameboard.ships.length).toEqual(2);
   });
 });
 
@@ -57,16 +61,12 @@ describe("report whether or not all of their ships have been sunk", () => {
   });
 
   test("some ships of the gameboard are still not sunken", () => {
-    expect(
-      gameboard.ships.every((ship) => ship.model.isSunk() === true),
-    ).toBeFalsy();
+    expect(gameboard.allShipsAreSunk()).toBeFalsy();
   });
 
   test("all ships of the gameboard are sunken", () => {
+    gameboard.receiveAttack(8, 1);
     gameboard.receiveAttack(9, 1);
-    gameboard.receiveAttack(9, 2);
-    expect(
-      gameboard.ships.every((ship) => ship.model.isSunk() === true),
-    ).toBeTruthy();
+    expect(gameboard.allShipsAreSunk()).toBeTruthy();
   });
 });

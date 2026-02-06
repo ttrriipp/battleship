@@ -39,14 +39,15 @@ export default class Gameboard {
     if (ship.isHorizontal) {
       for (let i = 0; i < ship.model.length; i++) {
         this.board[col][row] = ship.model.parts[i];
-        col++;
+        row++;
       }
     } else {
       for (let i = 0; i < ship.model.length; i++) {
         this.board[col][row] = ship.model.parts[i];
-        row++;
+        col++;
       }
     }
+    this.ships.push(ship);
   }
 
   receiveAttack(x, y) {
@@ -59,5 +60,9 @@ export default class Gameboard {
     }
 
     this.board[y][x].reference.hit(this.board[y][x]);
+  }
+
+  allShipsAreSunk() {
+    return this.ships.every((ship) => ship.model.isSunk() === true);
   }
 }
